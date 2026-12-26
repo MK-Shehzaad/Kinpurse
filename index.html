@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinpurse: household budget and bill splitting for Pakistan</title>
+<meta name="description" content="Kinpurse is an Android app for household budgets, bills, committees and shared costs, in rupees. Your records stay on your phone.">
+<link rel="icon" href="icon.png">
+<style>
+:root{--teal:#00695c;--deep:#00443b;--mist:#d5eee8;--paper:#f6faf9;--ink:#14211f;--soft:#4a5f5b;--due:#ffb74d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.6 "Segoe UI Variable Text","Segoe UI",Roboto,system-ui,sans-serif}
+a{color:var(--teal)}
+a:focus-visible{outline:3px solid var(--due);outline-offset:3px}
+.wrap{max-width:66rem;margin:0 auto;padding:0 1.25rem}
+h1,h2{line-height:1.12;letter-spacing:-.02em;font-weight:650;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6vw,4rem)}
+h2{font-size:clamp(1.55rem,3.4vw,2.15rem)}
+p{margin:.9rem 0 0;max-width:36rem}
+.hero{background:var(--deep);color:#fff;overflow:hidden}
+.brand{display:flex;align-items:center;gap:.7rem;padding:1.4rem 0;font-weight:650;font-size:1.2rem}
+.brand img{width:2.4rem;height:2.4rem;border-radius:.6rem}
+.top{display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:start;padding-top:2.5rem}
+.hero p{color:#cfe5e0;font-size:1.15rem}
+.hero .where{color:#fff;font-weight:600}
+.shot{width:100%;height:auto;max-width:19rem;display:block;border-radius:1.5rem;border:.45rem solid #0b2f2a}
+.top .shot{margin:0 auto -9rem}
+.month{position:relative;background:var(--mist);color:var(--ink);padding:2.6rem 0 2.2rem}
+.days{display:grid;grid-template-columns:repeat(30,1fr);gap:3px;margin:0;padding:0;list-style:none;align-items:end}
+.days li{height:2.6rem;background:#a9d3ca;border-radius:2px}
+.days .past{background:var(--teal)}
+.days .due{background:var(--due);height:3.7rem}
+.days .pay{background:var(--deep);height:4.6rem}
+.key{display:flex;justify-content:space-between;gap:1rem;font-size:.95rem;margin-top:.6rem;max-width:none}
+.key .bill::before{content:"";display:inline-block;width:.8rem;height:.8rem;margin-right:.45rem;background:var(--due);border-radius:2px;vertical-align:-.05rem}
+.month .say{max-width:38rem}
+section{padding:4.5rem 0}
+.two{display:grid;grid-template-columns:1fr 1.35fr;gap:3rem;align-items:center}
+dl{margin:1.6rem 0 0}
+dt{font-weight:650;margin-top:1.1rem}
+dd{margin:.1rem 0 0;color:var(--soft);max-width:36rem}
+.private{background:#fff}
+.private .cols{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+footer{background:var(--deep);color:#cfe5e0;padding:2.5rem 0}
+footer a{color:#fff;margin-right:1.5rem;display:inline-block;padding:.3rem 0}
+@media (max-width:46rem){
+ .top,.two,.private .cols{grid-template-columns:1fr;gap:2rem}
+ .top .shot{margin-bottom:-7rem;max-width:15rem}
+ .two .shot{max-width:15rem}
+ section{padding:3.2rem 0}
+ .days{gap:2px}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+ <div class="brand"><img src="icon.png" alt="">Kinpurse</div>
+ <div class="top">
+  <div>
+   <h1>Know what is left until payday</h1>
+   <p>Kinpurse is an Android app for running a household in rupees: spending, budgets, bills, committees, and costs you share with family and friends.</p>
+   <p class="where">Coming to Google Play. By Easeforge.</p>
+  </div>
+  <img class="shot" src="home.png" width="600" height="1067" alt="Kinpurse home screen with this month's spending, account balances and where the money went">
+ </div>
+</div></header>
+
+<div class="month"><div class="wrap">
+ <ul class="days" aria-hidden="true" id="days"><li class="pay past"></li><li class="past"></li><li class="past"></li><li class="past"></li><li class="past"></li><li class="past"></li><li class="past due"></li><li class="past"></li><li class="past"></li><li class="past"></li><li class="past"></li><li class="past due"></li><li class="past"></li><li class="past"></li><li class="past"></li><li class="past"></li><li class="past"></li><li></li><li></li><li class="due"></li><li></li><li></li><li></li><li></li><li></li><li class="due"></li><li></li><li></li><li></li><li class="pay"></li></ul>
+ <p class="key"><span>Payday, the 25th</span><span class="bill">Bills due</span><span>Next payday</span></p>
+ <p class="say">Your budget month can start on the day you are paid, not on the 1st. Bills show up before they are due, so the money is still there when they arrive.</p>
+</div></div>
+
+<main>
+<section><div class="wrap two">
+ <img class="shot" src="group.png" width="600" height="1067" loading="lazy" alt="A shared group in Kinpurse with expenses and who owes whom">
+ <div>
+  <h2>Split the dinner, the trip or the electricity bill</h2>
+  <p>Add what was paid and who shared it. Kinpurse works out who owes whom, and records it when someone pays back.</p>
+  <dl>
+   <dt>Everyday money</dt><dd>Accounts, expenses, income and savings goals. Read a receipt or a bank statement instead of typing it.</dd>
+   <dt>Bills, loans and committees</dt><dd>Reminders before a due date, and a clear record of whose turn it is.</dd>
+   <dt>Family pocket money</dt><dd>Give a monthly allowance and see what is spent from it.</dd>
+   <dt>Investments, zakat and tax year</dt><dd>PSX closing prices, a zakat calculator and a yearly summary. These are helpers, not financial, religious or tax advice.</dd>
+  </dl>
+ </div>
+</div></section>
+
+<section class="private"><div class="wrap cols">
+ <div>
+  <h2>Your records stay on your phone</h2>
+  <p>You can use Kinpurse without an account. Only what you choose to share, such as a group, goes to our server. There are no ads, and we sell no data.</p>
+  <p><a href="privacy-policy.html">Read the privacy policy</a></p>
+ </div>
+ <div id="google-drive">
+  <h2>Back up to your own Google Drive</h2>
+  <p>If you connect Google Drive, Kinpurse saves locked backup files in a folder named Kinpurse in your Drive, so you can get your records back on a new phone. It can open only the files it made there, and uses that access only to save, list, restore and delete your backups. We cannot see your Drive.</p>
+  <p>Kinpurse's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <a href="privacy-policy.html">Privacy policy</a><a href="delete-account.html">Delete your account</a><a href="mailto:kashif.shehzaad@gmail.com">Email us</a>
+</div></footer>
+</body>
+</html>
